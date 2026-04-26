@@ -1,0 +1,36 @@
+class Player:
+    def __init__(self, name, health):
+        self.name = name
+        self.health = health
+
+    def show_status(self):
+        """Return a text line with the player's current  status."""
+        return f"{self.name} has {self.health} HP"
+
+    def is_alive(self):
+        """Return True is the player has more than 0 HP."""
+        return self.health > 0
+
+    def status_text(self):
+        """Return if player is 'Alive' or 'Dead' """
+        if self.health > 0:
+            return "ALIVE"
+        else:
+            return "DEAD"
+#main program
+
+player1 = Player("Sergio", 100)
+player2 = Player("Boss", 250)
+
+print(player1.show_status())
+print(player2.show_status())
+
+print(player1.is_alive())
+print(player2.is_alive())
+
+player2.health = 0
+print(player2.show_status())
+print(player2.is_alive())
+
+print(player1.status_text())
+print(player2.status_text())
